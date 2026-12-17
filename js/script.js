@@ -43,6 +43,7 @@ const LINKS = {
   grabPajjaiang:       'https://app.grab.com/s/PmwoUlb6',
   grabUripSumoharjo:   'https://app.grab.com/s/7fofLz2S',
   grabGoaRia:          'https://app.grab.com/s/b9YOnYGQ',   // "Goaria Sudiang" di Grab
+  grabBone:            'https://app.grab.com/s/ePk3516R',
 
   // Outlet di GoFood
   goDgTata:          'https://gofood.link/a/TLsDHbU',
