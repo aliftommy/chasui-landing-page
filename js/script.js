@@ -7,10 +7,11 @@
    Nomor WhatsApp pakai format internasional tanpa "+" / "0"
    di depan, contoh: 6281234567890
    --------------------------------------------------------- */
-const WA_NUMBER = '6285151221223'; // nomor admin: 0851-5122-1223
+const WA_NUMBER = '6285151221223';             // nomor admin: 0851-5122-1223
+const WA_PARTNERSHIP_NUMBER = '6285177049460'; // nomor partnership: 0851-7704-9460
 
-const wa = (text) =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+const wa = (text, number = WA_NUMBER) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
 const LINKS = {
   // Sosial media
@@ -21,8 +22,8 @@ const LINKS = {
   threads:   'https://www.threads.com/@chasui.id',
 
   // Tombol utama
-  fastOrder:     wa('Halo Chasui, saya mau pesan (Fast Order / Big Order).'),
-  partnership:   wa('Halo Chasui, saya tertarik dengan program Partnership.'),
+  fastOrder:     wa('Halo MinSui, saya mau pesan (Fast Order / Big Order).'),
+  partnership:   wa('Halo MinSui, saya tertarik dengan program Partnership.', WA_PARTNERSHIP_NUMBER),
 
   // Lokasi store (Google Maps)
   dgTata:          'https://maps.app.goo.gl/QfZwnhtwASc6s4Fh7',
