@@ -13,7 +13,7 @@
 
   --page-w: min(100vw, 480px);
   --logo: min(34vw, 160px);
-  --radius: 0px;          /* sudut tombol: 0 = siku (kotak tajam) */
+  --radius: 14px;         /* sudut tombol: 0 = siku, 14px = membulat, 999px = pil */
   --btn-shadow:
     0 1px 2px rgba(122, 46, 18, .06),
     0 8px 18px -10px rgba(122, 46, 18, .28);
@@ -415,12 +415,33 @@ img { display: block; max-width: 100%; }
 
 .footer__info { padding: 32px 24px 28px; }
 
-/* pita motif daun dari foto/footer.png */
+/* pita motif daun dari foto/footer.png, berjalan dari kanan ke kiri.
+   footer-pattern-tile.jpg = tepat 1 ulangan motif (183x144 = 3x dari 61x48),
+   jadi geser 1 tile = sambungan mulus tanpa patah. */
 .footer__band {
+  --tile-w: 61px;           /* lebar 1 tile pada tinggi 48px */
+  position: relative;
+  overflow: hidden;
   box-sizing: content-box;
   height: var(--band-h);
   padding-bottom: env(safe-area-inset-bottom);   /* area aman iPhone ikut berwarna */
-  background: #B2441A url("../assets/footer-pattern.jpg") center top / auto var(--band-h) repeat-x;
+  background: #B2441A;
+}
+
+.footer__band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + var(--tile-w));
+  height: var(--band-h);
+  background: url("../assets/footer-pattern-tile.jpg") 0 0 / var(--tile-w) var(--band-h) repeat-x;
+  animation: band-scroll 3s linear infinite;   /* ubah 3s untuk atur kecepatan */
+  will-change: transform;
+}
+
+@keyframes band-scroll {
+  to { transform: translateX(-61px); }         /* = --tile-w */
 }
 
 .status {
@@ -573,4 +594,5 @@ html.lightbox-open { overflow: hidden; }   /* halaman tidak ikut tergulir */
   .ripple, .status.is-open .status__dot, .lightbox[open] { animation: none; }
   .zoom img, .lightbox__img { transition: none; }
   .ripple { display: none; }
+  .footer__band::before { animation: none; }
 }

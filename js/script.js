@@ -16,7 +16,7 @@ const LINKS = {
   // Sosial media
   instagram: 'https://www.instagram.com/chasui.id/',
   whatsapp:  `https://wa.me/${WA_NUMBER}`,
-  facebook:  'https://www.facebook.com/',         // TODO: link halaman Facebook
+  facebook:  'https://www.facebook.com/share/1AomTUGj15/',
   tiktok:    'https://www.tiktok.com/@chasui.indonesia',
   threads:   'https://www.threads.com/@chasui.id',
 
