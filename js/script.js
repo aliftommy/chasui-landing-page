@@ -282,7 +282,7 @@ function initScene() {
 
   const NS = 'http://www.w3.org/2000/svg';
   const LEAF_COLORS = ['#9C7B33', '#B09050', '#8C6B2C', '#C4A468'];
-  const MAX_LEAVES = 14;
+  const MAX_LEAVES = 18;
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -398,7 +398,7 @@ function initScene() {
     const lines = 2 + (Math.random() < 0.5 ? 1 : 0);
     for (let i = 0; i < lines; i++) windLine(i * rand(250, 450));
 
-    const count = 3 + Math.floor(Math.random() * 3);
+    const count = 4 + Math.floor(Math.random() * 3);   // 4–6 daun
     for (let i = 0; i < count; i++) {
       setTimeout(() => running() && dropLeaf(rand(1, 1.3)), 200 + i * rand(200, 400));
     }
@@ -412,7 +412,7 @@ function initScene() {
       if (now >= nextGust) {
         gust();
         nextGust = now + rand(6500, 10000);
-      } else if (Math.random() < 0.5) {
+      } else if (Math.random() < 0.62) {
         dropLeaf(rand(0.6, 0.85));
       }
     }
