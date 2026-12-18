@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Nunito+Sans:opsz,wght@6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/open-daily.webp">
+  <link rel="preload" as="image" href="assets/hero-base.webp">
+  <link rel="preload" as="image" href="assets/hero-tree.webp">
   <link rel="stylesheet" href="css/style.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -99,15 +100,30 @@
           <path d="M112 128v16M104 136h16M106.5 130.5l11 11M117.5 130.5l-11 11"/>
         </g>
     </symbol>
+    <!-- daun kecil yang berjatuhan dari pohon di gambar hero -->
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 1.5c-4.6 3-7.4 7.4-7 12 .3 3.4 2.6 5.6 6.1 6.1v3.4h1.8v-3.4c3.5-.5 5.8-2.7 6.1-6.1.4-4.6-2.4-9-7-12z"/>
+      <path fill="none" stroke="#FFF6EA" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" d="M12 5v14M12 10.5l-3-2.5M12 10.5l3-2.5M12 14.5l-3.6-2.8M12 14.5l3.6-2.8"/>
+    </symbol>
   </svg>
 
   <div class="page">
 
-    <!-- HERO: ilustrasi gerai -->
+    <!-- HERO: ilustrasi gerai dengan pohon yang bergoyang tertiup angin.
+         hero-base.webp = gambar Open Daily tanpa pohon,
+         hero-tree.webp = pohon (dari foto/pohon.webp) sebagai lapisan terpisah.
+         Daun jatuh & garis angin dibuat oleh initScene() di js/script.js -->
     <header class="hero">
       <!-- klik = pop up gambar asli -->
       <a class="zoom zoom--hero" href="assets/open-daily.webp" data-lightbox aria-label="Lihat gambar penuh: Open Daily Chasui">
-        <img src="assets/open-daily.webp" alt="Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA" width="720" height="1280" fetchpriority="high">
+        <span class="scene">
+          <img class="scene__base" src="assets/hero-base.webp" alt="Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA" width="720" height="1280" fetchpriority="high">
+          <span class="scene__tree" aria-hidden="true">
+            <img src="assets/hero-tree.webp" alt="" width="498" height="443">
+          </span>
+          <svg class="scene__wind" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+          <span class="scene__leaves" aria-hidden="true"></span>
+        </span>
       </a>
     </header>
 

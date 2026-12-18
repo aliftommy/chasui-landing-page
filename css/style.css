@@ -86,11 +86,79 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
 }
 
-.hero img {
+/* Adegan = gambar 720x1280 utuh, rata bawah: yang terlihat hanya
+   separuh bawahnya (gerai + pohon). */
+.scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 720 / 1280;
+  transition: filter .3s ease;
+}
+
+.scene__base {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;   /* tampilkan bagian gerai + pohon */
+}
+
+/* Pohon: posisi & titik putar diukur dari foto/pohon.webp (941x1672).
+   Lebarnya sedikit melewati tepi kanan supaya batang tidak terlihat
+   terpotong saat bergoyang. Titik putar = pangkal batang di tepi kanan. */
+.scene__tree {
+  position: absolute;
+  left: 50.05%;
+  top: 40.43%;
+  width: 52.92%;
+  transform-origin: 94.38% 47.86%;
+  animation: tree-sway 7s ease-in-out infinite;
+}
+
+.scene__tree img {
+  width: 100%;
+  height: auto;
+  transform-origin: 94.38% 47.86%;
+}
+
+/* goyangan pelan terus-menerus; hembusan angin ditambah dari JS */
+@keyframes tree-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-.7deg); }
+  50%      { transform: rotate(.2deg); }
+  75%      { transform: rotate(-.45deg); }
+}
+
+.scene.is-paused .scene__tree { animation-play-state: paused; }
+
+.scene__wind,
+.scene__leaves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* garis angin: potongan garis yang meluncur dari kanan ke kiri */
+.scene__wind path {
+  fill: none;
+  stroke: rgba(140, 100, 58, .55);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 24 200;
+  stroke-dashoffset: 24;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.leaf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 /* gambar yang bisa diklik (pop up) */
@@ -105,11 +173,12 @@ img { display: block; max-width: 100%; }
 .zoom img { transition: transform .4s ease, filter .3s ease; }
 
 @media (hover: hover) {
-  .zoom--hero:hover img { filter: brightness(1.03); }
+  .zoom--hero:hover .scene { filter: brightness(1.03); }
   .zoom--logo:hover img { transform: scale(1.04); }
 }
 
-.zoom:active img { filter: brightness(.96); }
+.zoom--logo:active img,
+.zoom--hero:active .scene { filter: brightness(.96); }
 
 .zoom:focus-visible {
   outline: 2px solid var(--brand);
@@ -602,7 +671,9 @@ html.lightbox-open { overflow: hidden; }   /* halaman tidak ikut tergulir */
   .btn, .socials a, .view__back { transition: none; }
   .js .view.is-entering { animation: none; }
   .ripple, .status.is-open .status__dot, .lightbox[open] { animation: none; }
-  .zoom img, .lightbox__img { transition: none; }
+  .zoom img, .lightbox__img, .scene { transition: none; }
+  .scene__tree { animation: none; }
+  .scene__wind, .scene__leaves { display: none; }
   .ripple { display: none; }
   .footer__band::before { animation: none; }
 }

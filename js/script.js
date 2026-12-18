@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initViews();
   initLightbox();
   initStatus();
+  initScene();
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -262,4 +263,168 @@ function initStatus() {
 
   update();
   setInterval(update, 60 * 1000);
+}
+
+/* Pohon di gambar hero bergoyang tertiup angin, daun berjatuhan
+   terbawa angin ke kiri, dan sesekali ada garis hembusan angin.
+   Pohon = lapisan terpisah (assets/hero-tree.webp) di atas
+   assets/hero-base.webp. Mati otomatis kalau pengguna memilih
+   "kurangi gerakan", dan berhenti saat hero tidak terlihat. */
+function initScene() {
+  const scene = document.querySelector('.scene');
+  if (!scene || typeof scene.animate !== 'function') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const tree = scene.querySelector('.scene__tree img');
+  const leaves = scene.querySelector('.scene__leaves');
+  const wind = scene.querySelector('.scene__wind');
+  if (!tree || !leaves || !wind) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const LEAF_COLORS = ['#9C7B33', '#B09050', '#8C6B2C', '#C4A468'];
+  const MAX_LEAVES = 14;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  let inView = true;
+  const running = () => inView && !document.hidden;
+
+  /* Satu daun: lepas dari tajuk pohon yang terlihat, terdorong angin
+     ke kiri sambil berayun & berputar, lalu hilang di bawah. */
+  function dropLeaf(force = 1) {
+    if (leaves.childElementCount >= MAX_LEAVES) return;
+    const W = scene.clientWidth;
+    const H = scene.clientHeight;
+    if (!W || !H) return;
+
+    const size = W * rand(0.024, 0.036);
+    const x0 = W * rand(0.56, 0.96) - size / 2;
+    const y0 = H * rand(0.52, 0.63) - size / 2;
+    const drift = -W * rand(0.22, 0.42) * force;   // ke kiri
+    const fall = H * rand(0.94, 1.0) - y0;
+    const sway = W * rand(0.015, 0.035);
+    const swings = rand(1.2, 2.6);
+    const flips = rand(1.5, 3.5);
+    const spin = (Math.random() < 0.5 ? -1 : 1) * rand(160, 420);
+    const r0 = rand(0, 360);
+    const ph = rand(0, Math.PI * 2);
+
+    const leaf = document.createElementNS(NS, 'svg');
+    leaf.setAttribute('class', 'leaf');
+    leaf.setAttribute('viewBox', '0 0 24 24');
+    leaf.style.width = `${size}px`;
+    leaf.style.height = `${size}px`;
+    leaf.style.color = pick(LEAF_COLORS);
+    const use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#i-leaf');
+    leaf.appendChild(use);
+    leaves.appendChild(leaf);
+
+    const frames = [];
+    const steps = 28;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const swing = Math.sin(t * Math.PI * 2 * swings + ph);
+      const x = x0 + drift * (1 - Math.pow(1 - t, 1.8)) + sway * swing;
+      const y = y0 + fall * Math.pow(t, 1.15) - sway * 0.3 * swing * swing;
+      const rot = r0 + spin * t + 28 * swing;
+      let flip = Math.cos(t * Math.PI * flips + ph);       // daun terbalik-balik
+      if (Math.abs(flip) < 0.18) flip = flip < 0 ? -0.18 : 0.18;
+      const opacity = t < 0.06 ? t / 0.06 : t > 0.86 ? (1 - t) / 0.14 : 1;
+      frames.push({
+        transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(1, ${flip.toFixed(3)})`,
+        opacity: +opacity.toFixed(3),
+      });
+    }
+
+    const anim = leaf.animate(frames, { duration: rand(5500, 8500), fill: 'both' });
+    anim.onfinish = () => leaf.remove();
+  }
+
+  /* Satu garis angin bergelombang (kadang dengan ikal di ujung),
+     meluncur dari kanan ke kiri. Satuan = viewBox 720x1280. */
+  function windLine(delay) {
+    const y = rand(655, 780);          // langit di atas gerai
+    const x0 = rand(700, 780);
+    const seg = rand(90, 150);
+    const a = rand(8, 18) * (Math.random() < 0.5 ? -1 : 1);
+    let d =
+      `M${x0.toFixed(0)} ${y.toFixed(0)}` +
+      ` c${-seg * 0.35} ${-a} ${-seg * 0.65} ${-a} ${-seg} 0` +
+      ` s${-seg * 0.65} ${a} ${-seg} 0` +
+      ` s${-seg * 0.65} ${-a} ${-seg} 0`;
+    if (Math.random() < 0.5) {
+      const k = rand(0.8, 1.3);          // ikal ke atas
+      const c = (dx, dy) => `${(dx * Math.abs(k)).toFixed(1)} ${(dy * k).toFixed(1)}`;
+      d += ` c${c(-12, 0)} ${c(-22, -6)} ${c(-22, -14)}` +
+           ` c${c(0, -7)} ${c(6, -11)} ${c(11, -10)}` +
+           ` c${c(6, 1)} ${c(7, 9)} ${c(1, 11)}`;
+    }
+
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('pathLength', '100');
+    wind.appendChild(path);
+
+    const anim = path.animate(
+      [
+        { strokeDashoffset: '24', opacity: 0 },
+        { strokeDashoffset: '-0.8', opacity: 1, offset: 0.2 },
+        { strokeDashoffset: '-62.8', opacity: 1, offset: 0.7 },
+        { strokeDashoffset: '-100', opacity: 0 },
+      ],
+      { duration: rand(1600, 2200), delay, easing: 'cubic-bezier(.35, .1, .45, 1)', fill: 'both' }
+    );
+    anim.onfinish = () => path.remove();
+  }
+
+  /* Hembusan angin: pohon terdorong lalu memantul kembali,
+     2–3 garis angin, dan beberapa daun ikut lepas. */
+  function gust() {
+    const p = rand(0.8, 1.25);
+    const deg = (v) => `rotate(${(v * p).toFixed(2)}deg)`;
+    tree.animate(
+      [
+        { transform: 'rotate(0deg)' },
+        { transform: deg(-1.5), offset: 0.22 },
+        { transform: deg(-0.8), offset: 0.4 },
+        { transform: deg(-1.3), offset: 0.55 },
+        { transform: deg(0.45), offset: 0.78 },
+        { transform: 'rotate(0deg)' },
+      ],
+      { duration: 3400, easing: 'ease-in-out' }
+    );
+
+    const lines = 2 + (Math.random() < 0.5 ? 1 : 0);
+    for (let i = 0; i < lines; i++) windLine(i * rand(250, 450));
+
+    const count = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => running() && dropLeaf(rand(1, 1.3)), 200 + i * rand(200, 400));
+    }
+  }
+
+  // jadwal: hembusan tiap 6,5–10 detik, di sela-selanya sesekali satu daun jatuh
+  let nextGust = performance.now() + 1500;
+  const tick = () => {
+    if (running()) {
+      const now = performance.now();
+      if (now >= nextGust) {
+        gust();
+        nextGust = now + rand(6500, 10000);
+      } else if (Math.random() < 0.5) {
+        dropLeaf(rand(0.6, 0.85));
+      }
+    }
+    setTimeout(tick, rand(1400, 2600));
+  };
+  setTimeout(tick, 600);
+
+  // berhenti saat hero tidak terlihat (hemat baterai)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scene.classList.toggle('is-paused', !inView);
+    }).observe(scene.closest('.hero') || scene);
+  }
 }
