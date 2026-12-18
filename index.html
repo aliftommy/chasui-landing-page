@@ -116,9 +116,12 @@
     <header class="hero">
       <div class="scene">
         <img class="scene__base" src="assets/hero-base.webp" alt="Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA" width="720" height="1280" fetchpriority="high">
-        <span class="scene__tree" aria-hidden="true">
-          <img src="assets/hero-tree.webp" alt="" width="498" height="443">
-        </span>
+        <!-- pohon bisa disentuh: bergetar & daun berjatuhan (aktif lewat JS) -->
+        <button class="scene__tree" type="button" aria-label="Goyangkan pohon" aria-hidden="true" tabindex="-1">
+          <span class="scene__shake">
+            <img src="assets/hero-tree.webp" alt="" width="498" height="443" draggable="false">
+          </span>
+        </button>
         <svg class="scene__wind" viewBox="0 0 720 1280" aria-hidden="true"></svg>
         <span class="scene__leaves" aria-hidden="true"></span>
       </div>

@@ -267,6 +267,8 @@ function initStatus() {
 
 /* Pohon di gambar hero bergoyang tertiup angin, daun berjatuhan
    terbawa angin ke kiri, dan sesekali ada garis hembusan angin.
+   Pohon bisa disentuh: tiap sentuhan pohon bergetar dan daun
+   berjatuhan lebih banyak dari titik yang disentuh.
    Pohon = lapisan terpisah (assets/hero-tree.webp) di atas
    assets/hero-base.webp. Mati otomatis kalau pengguna memilih
    "kurangi gerakan", dan berhenti saat hero tidak terlihat. */
@@ -275,31 +277,42 @@ function initScene() {
   if (!scene || typeof scene.animate !== 'function') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  const treeBtn = scene.querySelector('.scene__tree');
+  const shaker = scene.querySelector('.scene__shake');
   const tree = scene.querySelector('.scene__tree img');
   const leaves = scene.querySelector('.scene__leaves');
   const wind = scene.querySelector('.scene__wind');
-  if (!tree || !leaves || !wind) return;
+  if (!treeBtn || !shaker || !tree || !leaves || !wind) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const LEAF_COLORS = ['#9C7B33', '#B09050', '#8C6B2C', '#C4A468'];
-  const MAX_LEAVES = 18;
+  const MAX_LEAVES = 18;       // daun dari angin
+  const MAX_TAP_LEAVES = 45;   // batas total saat pohon disentuh berkali-kali
+  const TAP_LEAVES = [8, 11];  // jumlah daun tiap 1x sentuh
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
   let inView = true;
   const running = () => inView && !document.hidden;
 
   /* Satu daun: lepas dari tajuk pohon yang terlihat, terdorong angin
-     ke kiri sambil berayun & berputar, lalu hilang di bawah. */
-  function dropLeaf(force = 1) {
-    if (leaves.childElementCount >= MAX_LEAVES) return;
+     ke kiri sambil berayun & berputar, lalu hilang di bawah.
+     from = titik yang disentuh: daun lepas di sekitar titik itu
+     dan sedikit terlempar ke atas karena guncangan. */
+  function dropLeaf(force = 1, from = null) {
+    if (leaves.childElementCount >= (from ? MAX_TAP_LEAVES : MAX_LEAVES)) return;
     const W = scene.clientWidth;
     const H = scene.clientHeight;
     if (!W || !H) return;
 
     const size = W * rand(0.024, 0.036);
-    const x0 = W * rand(0.56, 0.96) - size / 2;
-    const y0 = H * rand(0.52, 0.63) - size / 2;
+    const cx = from ? clamp(from.x + W * rand(-0.1, 0.1), W * 0.52, W * 0.98) : W * rand(0.56, 0.96);
+    const cy = from ? clamp(from.y + H * rand(-0.04, 0.04), H * 0.505, H * 0.65) : H * rand(0.52, 0.63);
+    const x0 = cx - size / 2;
+    const y0 = cy - size / 2;
+    const hop = from ? H * rand(0.006, 0.016) : 0;
+    const fadeIn = from ? 0 : 0.06;   // daun yang disentuh langsung terlihat
     const drift = -W * rand(0.22, 0.42) * force;   // ke kiri
     const fall = H * rand(0.94, 1.0) - y0;
     const sway = W * rand(0.015, 0.035);
@@ -326,18 +339,20 @@ function initScene() {
       const t = i / steps;
       const swing = Math.sin(t * Math.PI * 2 * swings + ph);
       const x = x0 + drift * (1 - Math.pow(1 - t, 1.8)) + sway * swing;
-      const y = y0 + fall * Math.pow(t, 1.15) - sway * 0.3 * swing * swing;
+      const y = y0 + fall * Math.pow(t, 1.15) - sway * 0.3 * swing * swing -
+        hop * Math.sin(Math.min(t / 0.14, 1) * Math.PI);
       const rot = r0 + spin * t + 28 * swing;
       let flip = Math.cos(t * Math.PI * flips + ph);       // daun terbalik-balik
       if (Math.abs(flip) < 0.18) flip = flip < 0 ? -0.18 : 0.18;
-      const opacity = t < 0.06 ? t / 0.06 : t > 0.86 ? (1 - t) / 0.14 : 1;
+      const opacity = t < fadeIn ? t / fadeIn : t > 0.86 ? (1 - t) / 0.14 : 1;
       frames.push({
         transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(1, ${flip.toFixed(3)})`,
         opacity: +opacity.toFixed(3),
       });
     }
 
-    const anim = leaf.animate(frames, { duration: rand(5500, 8500), fill: 'both' });
+    const duration = from ? rand(4500, 7000) : rand(5500, 8500);
+    const anim = leaf.animate(frames, { duration, fill: 'both' });
     anim.onfinish = () => leaf.remove();
   }
 
@@ -403,6 +418,34 @@ function initScene() {
       setTimeout(() => running() && dropLeaf(rand(1, 1.3)), 200 + i * rand(200, 400));
     }
   }
+
+  /* Getaran cepat tiap kali pohon disentuh. composite 'add' =
+     sentuhan beruntun saling menumpuk, tidak memotong getaran sebelumnya. */
+  function shakeTree() {
+    const p = rand(0.9, 1.15);
+    const keys = [0, -2.2, 1.9, -1.5, 1.1, -0.7, 0.4, -0.15, 0];
+    shaker.animate(
+      keys.map((v) => ({ transform: `rotate(${(v * p).toFixed(2)}deg)` })),
+      { duration: 650, easing: 'ease-out', composite: 'add' }
+    );
+  }
+
+  // pohon bisa disentuh (juga lewat keyboard: Tab lalu Enter / Spasi)
+  treeBtn.removeAttribute('aria-hidden');
+  treeBtn.removeAttribute('tabindex');
+  scene.classList.add('is-interactive');
+
+  treeBtn.addEventListener('click', (e) => {
+    const r = scene.getBoundingClientRect();
+    const from = e.detail > 0
+      ? { x: e.clientX - r.left, y: e.clientY - r.top }               // titik yang disentuh
+      : { x: r.width * rand(0.62, 0.9), y: r.height * rand(0.53, 0.6) }; // keyboard
+    shakeTree();
+    const count = TAP_LEAVES[0] + Math.floor(Math.random() * (TAP_LEAVES[1] - TAP_LEAVES[0] + 1));
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => dropLeaf(rand(0.4, 0.8), from), i * rand(30, 70));
+    }
+  });
 
   // jadwal: hembusan tiap 6,5–10 detik, di sela-selanya sesekali satu daun jatuh
   let nextGust = performance.now() + 1500;

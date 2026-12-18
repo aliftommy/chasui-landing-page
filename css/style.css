@@ -109,8 +109,33 @@ img { display: block; max-width: 100%; }
   left: 50.05%;
   top: 40.43%;
   width: 52.92%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;   /* sentuh cepat berkali-kali tanpa zoom */
   transform-origin: 94.38% 47.86%;
   animation: tree-sway 7s ease-in-out infinite;
+}
+
+.scene.is-interactive .scene__tree { cursor: pointer; }
+
+.scene__tree:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+/* lapisan untuk getaran saat pohon disentuh */
+.scene__shake {
+  display: block;
+  transform-origin: 94.38% 47.86%;
 }
 
 .scene__tree img {
