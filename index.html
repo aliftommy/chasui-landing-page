@@ -114,17 +114,14 @@
          hero-tree.webp = pohon (dari foto/pohon.webp) sebagai lapisan terpisah.
          Daun jatuh & garis angin dibuat oleh initScene() di js/script.js -->
     <header class="hero">
-      <!-- klik = pop up gambar asli -->
-      <a class="zoom zoom--hero" href="assets/open-daily.webp" data-lightbox aria-label="Lihat gambar penuh: Open Daily Chasui">
-        <span class="scene">
-          <img class="scene__base" src="assets/hero-base.webp" alt="Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA" width="720" height="1280" fetchpriority="high">
-          <span class="scene__tree" aria-hidden="true">
-            <img src="assets/hero-tree.webp" alt="" width="498" height="443">
-          </span>
-          <svg class="scene__wind" viewBox="0 0 720 1280" aria-hidden="true"></svg>
-          <span class="scene__leaves" aria-hidden="true"></span>
+      <div class="scene">
+        <img class="scene__base" src="assets/hero-base.webp" alt="Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA" width="720" height="1280" fetchpriority="high">
+        <span class="scene__tree" aria-hidden="true">
+          <img src="assets/hero-tree.webp" alt="" width="498" height="443">
         </span>
-      </a>
+        <svg class="scene__wind" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+        <span class="scene__leaves" aria-hidden="true"></span>
+      </div>
     </header>
 
     <main class="panel">

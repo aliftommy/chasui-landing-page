@@ -94,7 +94,6 @@ img { display: block; max-width: 100%; }
   right: 0;
   bottom: 0;
   aspect-ratio: 720 / 1280;
-  transition: filter .3s ease;
 }
 
 .scene__base {
@@ -173,12 +172,10 @@ img { display: block; max-width: 100%; }
 .zoom img { transition: transform .4s ease, filter .3s ease; }
 
 @media (hover: hover) {
-  .zoom--hero:hover .scene { filter: brightness(1.03); }
   .zoom--logo:hover img { transform: scale(1.04); }
 }
 
-.zoom--logo:active img,
-.zoom--hero:active .scene { filter: brightness(.96); }
+.zoom--logo:active img { filter: brightness(.96); }
 
 .zoom:focus-visible {
   outline: 2px solid var(--brand);
@@ -671,7 +668,7 @@ html.lightbox-open { overflow: hidden; }   /* halaman tidak ikut tergulir */
   .btn, .socials a, .view__back { transition: none; }
   .js .view.is-entering { animation: none; }
   .ripple, .status.is-open .status__dot, .lightbox[open] { animation: none; }
-  .zoom img, .lightbox__img, .scene { transition: none; }
+  .zoom img, .lightbox__img { transition: none; }
   .scene__tree { animation: none; }
   .scene__wind, .scene__leaves { display: none; }
   .ripple { display: none; }
