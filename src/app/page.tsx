@@ -6,14 +6,9 @@ import { LogoBadge } from "@/components/profile/LogoBadge";
 import { siteContent } from "@/lib/content/SiteContent";
 import { cn, REVEAL, revealDelay } from "@/lib/ui/cn";
 
-/*
- * Halaman link-in-bio. Semua teks & link diambil dari folder data/
- * (lihat README.md → "Mengubah isi situs").
- */
 export default function Home() {
   const { brand, socials, menu, outlets, hours, scene, copyright } = siteContent;
 
-  // urutan animasi muncul: logo, judul, tagline, sorotan, sosial media, tombol menu, footer
   const order = { logo: 0, title: 1, tagline: 2, highlights: 3, socials: 4, menu: 5, footer: 5 + menu.length };
 
   return (
@@ -26,7 +21,6 @@ export default function Home() {
       <HeroScene alt={brand.heroAlt} settings={scene} />
 
       <main className="relative z-1 flex-[1_0_auto] -mt-11 px-6 pt-[calc(var(--logo)/2-22px)] pb-2 text-center [--logo:min(34vw,160px)]">
-        {/* kubah lembut di atas panel */}
         <div
           aria-hidden="true"
           className="absolute -top-[38px] left-1/2 -z-10 h-[340px] w-[170%] -translate-x-1/2 rounded-[50%] bg-page shadow-[0_-10px_24px_-14px_rgb(150_80_30/0.25)]"

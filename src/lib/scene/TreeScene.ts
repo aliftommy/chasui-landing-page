@@ -3,30 +3,15 @@ import { Rng } from "./Rng";
 import type { SceneSettings } from "./SceneSettings";
 import { WindLine } from "./WindLine";
 
-/** Elemen-elemen adegan hero (lihat components/hero/HeroScene.tsx). */
 export interface SceneElements {
-  /** kotak adegan seukuran gambar 720x1280 */
   scene: HTMLElement;
-  /** tombol pohon (goyangan pelan lewat CSS) */
   tree: HTMLElement;
-  /** lapisan getaran saat pohon disentuh */
   shaker: HTMLElement;
-  /** gambar pohon (hembusan angin) */
   treeImage: HTMLElement;
-  /** lapisan garis angin */
   wind: SVGSVGElement;
-  /** lapisan daun jatuh */
   leaves: HTMLElement;
 }
 
-/**
- * Mengatur semua gerakan di gambar hero:
- * - saat halaman dibuka, beberapa daun sudah melayang
- * - hembusan angin berkala: pohon terdorong, garis angin, beberapa daun lepas
- * - di sela hembusan, daun terus jatuh satu per satu dengan jarak tetap
- * - pohon disentuh: bergetar & daun berjatuhan dari titik sentuh
- * Berhenti sendiri saat hero tidak terlihat atau tab disembunyikan.
- */
 export class TreeScene {
   private readonly timers = new Set<number>();
   private observer: IntersectionObserver | null = null;
@@ -38,7 +23,6 @@ export class TreeScene {
     private readonly settings: SceneSettings,
   ) {}
 
-  /** Browser mendukung animasi & pengguna tidak memilih "kurangi gerakan". */
   static isSupported(): boolean {
     return (
       typeof Element !== "undefined" &&
@@ -48,13 +32,10 @@ export class TreeScene {
   }
 
   start(): void {
-    // begitu halaman dibuka, beberapa daun sudah melayang di berbagai ketinggian
-    // (dibuat bergiliran tiap ±1/10 detik supaya tidak membebani satu momen)
     const opening = Rng.int(this.settings.startLeaves);
     for (let i = 0; i < opening; i++) {
       this.later(() => this.dropLeaf(Rng.between(0.6, 1), null, Rng.between(0.05, 0.55)), i * 110);
     }
-    // hembusan pertama segera datang, lalu daun terus berjatuhan
     this.later(() => this.gustLoop(), 700);
     this.later(() => this.idleLoop(), Rng.inRange(this.settings.idleLeafEverySeconds) * 1000);
 
@@ -78,10 +59,6 @@ export class TreeScene {
     this.el.wind.replaceChildren();
   }
 
-  /**
-   * Pohon disentuh: bergetar & daun berjatuhan.
-   * point = posisi sentuh di layar (clientX/Y), null = dari keyboard.
-   */
   tap(point: { clientX: number; clientY: number } | null): void {
     if (this.destroyed) return;
     const rect = this.el.scene.getBoundingClientRect();
@@ -100,19 +77,16 @@ export class TreeScene {
     return this.inView && !document.hidden && !this.destroyed;
   }
 
-  /** Hembusan angin tiap beberapa detik (data/scene.json → gust.everySeconds). */
   private gustLoop(): void {
     if (this.running) this.gust();
     this.later(() => this.gustLoop(), Rng.inRange(this.settings.gust.everySeconds) * 1000);
   }
 
-  /** Di sela hembusan, 1 daun jatuh dengan jarak tetap (idleLeafEverySeconds). */
   private idleLoop(): void {
     if (this.running) this.dropLeaf(Rng.between(0.6, 0.85));
     this.later(() => this.idleLoop(), Rng.inRange(this.settings.idleLeafEverySeconds) * 1000);
   }
 
-  /** Hembusan angin: pohon terdorong lalu memantul, garis angin, daun lepas. */
   private gust(): void {
     const p = Rng.between(0.8, 1.25);
     const deg = (v: number) => `rotate(${(v * p).toFixed(2)}deg)`;
@@ -137,7 +111,6 @@ export class TreeScene {
     }
   }
 
-  /** Getaran cepat; sentuhan beruntun saling menumpuk (composite "add"). */
   private shake(): void {
     const p = Rng.between(0.9, 1.15);
     const keys = [0, -2.2, 1.9, -1.5, 1.1, -0.7, 0.4, -0.15, 0];
@@ -147,7 +120,6 @@ export class TreeScene {
     );
   }
 
-  /** progress > 0 = daun dimulai di tengah perjalanannya (sudah melayang). */
   private dropLeaf(force: number, from: Point | null = null, progress = 0): void {
     const limit = from ? this.settings.tap.maxLeaves : this.settings.maxLeaves;
     if (this.el.leaves.childElementCount >= limit) return;

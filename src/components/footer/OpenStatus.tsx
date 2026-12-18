@@ -6,11 +6,6 @@ import { OpeningHours } from "@/lib/content/OpeningHours";
 import type { OpeningHoursProps } from "@/lib/content/types";
 import { cn } from "@/lib/ui/cn";
 
-/**
- * "Open Daily · 08.00 – 23.30 WITA".
- * Titik hijau berdenyut = sedang buka, titik oranye = sedang tutup
- * (dihitung di browser menurut zona waktu toko, diperbarui tiap menit).
- */
 export function OpenStatus({ hours }: { hours: OpeningHoursProps }) {
   const schedule = useMemo(() => new OpeningHours(hours), [hours]);
   const [isOpen, setIsOpen] = useState<boolean | null>(null);

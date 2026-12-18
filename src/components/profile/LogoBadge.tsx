@@ -13,10 +13,6 @@ interface LogoBadgeProps {
   style?: CSSProperties;
 }
 
-/**
- * Logo bulat yang menempel di lengkung panel.
- * Ditekan = pop up logo ukuran penuh (tanpa JS: link membuka gambarnya).
- */
 export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -25,7 +21,7 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
 
   const show = (event: MouseEvent<HTMLAnchorElement>) => {
     const dialog = dialogRef.current;
-    if (!dialog || typeof dialog.showModal !== "function") return; // browser lama: buka link biasa
+    if (!dialog || typeof dialog.showModal !== "function") return;
     event.preventDefault();
     setLoaded(false);
     setOpen(true);
@@ -34,7 +30,6 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
 
   const close = () => dialogRef.current?.close();
 
-  // halaman tidak ikut tergulir selama pop up terbuka
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -73,7 +68,6 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
         </a>
       </div>
 
-      {/* POP UP GAMBAR: tekan di mana saja selain gambar (atau Esc) = tutup */}
       <dialog
         ref={dialogRef}
         aria-label="Pratinjau gambar"
@@ -93,7 +87,6 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
           <Icon name="close" strokeWidth={2} className="size-[22px]" />
         </button>
         {open && (
-          // gambar asli ukuran penuh, baru dimuat saat pop up dibuka
           <img
             ref={imageRef}
             src={fullSrc}

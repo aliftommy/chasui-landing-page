@@ -4,7 +4,6 @@ import type { OutletDirectory, OutletList } from "./outlets";
 import type { LinkProps } from "./types";
 import type { WhatsAppContact, WhatsAppDirectory } from "./WhatsApp";
 
-/** Dasar semua tombol/link: punya label, ikon, dan tujuan (href). */
 export abstract class MenuLink {
   constructor(
     readonly label: string,
@@ -13,7 +12,6 @@ export abstract class MenuLink {
 
   abstract get href(): string;
 
-  /** Link ke luar situs dibuka di tab baru. */
   get external(): boolean {
     return true;
   }
@@ -23,7 +21,6 @@ export abstract class MenuLink {
   }
 }
 
-/** Link biasa ke alamat web. */
 export class UrlLink extends MenuLink {
   constructor(label: string, icon: IconName, private readonly url: string) {
     super(label, icon);
@@ -34,7 +31,6 @@ export class UrlLink extends MenuLink {
   }
 }
 
-/** Link chat WhatsApp, dengan pesan pembuka bila ada. */
 export class WhatsAppLink extends MenuLink {
   constructor(
     label: string,
@@ -50,7 +46,6 @@ export class WhatsAppLink extends MenuLink {
   }
 }
 
-/** Tombol yang membuka daftar outlet di halaman yang sama (mis. #grabfood). */
 export class ListLink extends MenuLink {
   constructor(label: string, icon: IconName, readonly list: OutletList) {
     super(label, icon);
@@ -69,12 +64,6 @@ export class ListLink extends MenuLink {
   }
 }
 
-/**
- * Membuat MenuLink yang tepat dari satu item JSON:
- *   "url"       → UrlLink
- *   "whatsapp"  → WhatsAppLink (+ "message" opsional)
- *   "list"      → ListLink
- */
 export class LinkFactory {
   constructor(
     private readonly whatsapp: WhatsAppDirectory,

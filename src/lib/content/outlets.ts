@@ -2,7 +2,6 @@ import { ICON_NAMES, type IconName } from "./icons";
 import type { JsonReader } from "./JsonReader";
 import type { OutletListProps } from "./types";
 
-/** Satu daftar outlet, mis. "GrabFood" (id grabfood, dibuka lewat #grabfood). */
 export class OutletList {
   constructor(
     readonly id: string,
@@ -20,7 +19,6 @@ export class OutletList {
   }
 }
 
-/** Satu outlet beserta link-nya di tiap daftar (maps, grabfood, ...). */
 export class Outlet {
   constructor(
     readonly name: string,
@@ -36,13 +34,11 @@ export class Outlet {
     return new Outlet(reader.field("name").string(), links);
   }
 
-  /** Link outlet ini di daftar tertentu, atau null kalau tidak ada. */
   linkFor(list: OutletList): string | null {
     return this.links.get(list.id) ?? null;
   }
 }
 
-/** Semua daftar & outlet dari data/outlets.json. */
 export class OutletDirectory {
   private constructor(
     readonly lists: readonly OutletList[],
@@ -65,13 +61,11 @@ export class OutletDirectory {
     }
   }
 
-  /** Cari daftar berdasarkan id; error jelas bila tidak ada. */
   find(reader: JsonReader): OutletList {
     const id = reader.oneOf(this.lists.map((l) => l.id));
     return this.lists.find((l) => l.id === id)!;
   }
 
-  /** Data polos untuk komponen: hanya outlet yang punya link di daftar itu. */
   toProps(): OutletListProps[] {
     return this.lists.map((list) => ({
       id: list.id,

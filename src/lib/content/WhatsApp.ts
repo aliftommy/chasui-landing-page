@@ -1,20 +1,17 @@
 import type { JsonReader } from "./JsonReader";
 
-/** Satu nomor WhatsApp (format internasional tanpa "+", mis. 6281234567890). */
 export class WhatsAppContact {
   constructor(
     readonly id: string,
     readonly number: string,
   ) {}
 
-  /** Link wa.me, dengan pesan pembuka bila ada. */
   link(message?: string): string {
     const base = `https://wa.me/${this.number}`;
     return message ? `${base}?text=${encodeURIComponent(message)}` : base;
   }
 }
 
-/** Kumpulan nomor WhatsApp dari data/site.json → whatsapp. */
 export class WhatsAppDirectory {
   private readonly contacts = new Map<string, WhatsAppContact>();
 
@@ -28,7 +25,6 @@ export class WhatsAppDirectory {
     }
   }
 
-  /** Ambil nomor berdasarkan nama (mis. "admin"); error jelas bila tidak ada. */
   get(reader: JsonReader): WhatsAppContact {
     const id = reader.oneOf([...this.contacts.keys()]);
     return this.contacts.get(id)!;

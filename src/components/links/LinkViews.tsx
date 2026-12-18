@@ -12,19 +12,12 @@ import { LinkButton } from "./LinkButton";
 interface LinkViewsProps {
   menu: LinkProps[];
   lists: OutletListProps[];
-  /** urutan animasi muncul untuk tombol menu pertama */
   revealStart: number;
 }
 
-/**
- * Menu utama & daftar outlet. Tombol yang membuka daftar (GrabFood,
- * Store Locations, ...) mengganti menu dengan daftar tombol (bukan dropdown).
- * Tombol ‹ & tombol back HP kembali ke menu. Link langsung …/#lokasi didukung.
- * Tanpa JS semua tampilan tampil berurutan (lihat <noscript> di layout).
- */
 export function LinkViews({ menu, lists, revealStart }: LinkViewsProps) {
   const navigator = useMemo(() => new ViewNavigator(lists), [lists]);
-  const [view, setView] = useState<string | null>(null); // null = menu utama
+  const [view, setView] = useState<string | null>(null);
   const [navigated, setNavigated] = useState(false);
 
   const viewsRef = useRef<HTMLDivElement>(null);
@@ -39,14 +32,12 @@ export function LinkViews({ menu, lists, revealStart }: LinkViewsProps) {
     setView(next);
   }, []);
 
-  // alamat awal (#lokasi, ...) & tombol back/forward browser
   useEffect(() => {
     const initial = navigator.current();
     if (initial) show(initial, false);
     return navigator.subscribe((listId) => show(listId, true));
   }, [navigator, show]);
 
-  // setelah berganti tampilan: pastikan terlihat di layar & pindahkan fokus
   useEffect(() => {
     const before = previous.current;
     previous.current = view;
@@ -74,7 +65,7 @@ export function LinkViews({ menu, lists, revealStart }: LinkViewsProps) {
   };
 
   const backToMenu = () => {
-    if (navigator.back()) show(null, true); // selain itu ditangani lewat popstate
+    if (navigator.back()) show(null, true);
   };
 
   const sectionClass = (active: boolean) =>
@@ -82,7 +73,6 @@ export function LinkViews({ menu, lists, revealStart }: LinkViewsProps) {
 
   return (
     <div ref={viewsRef}>
-      {/* TAMPILAN 1: menu utama */}
       <section data-view="main" aria-label="Menu utama" className={sectionClass(view === null)}>
         <div className="grid gap-3">
           {menu.map((item, i) => {
@@ -112,7 +102,6 @@ export function LinkViews({ menu, lists, revealStart }: LinkViewsProps) {
         </div>
       </section>
 
-      {/* TAMPILAN 2+: daftar outlet per platform */}
       {lists.map((list) => (
         <section
           key={list.id}

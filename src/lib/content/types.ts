@@ -1,17 +1,10 @@
 import type { IconName } from "./icons";
 
-/*
- * Data polos (tanpa class) yang dikirim dari server ke komponen client.
- * Dibuat oleh method toProps() pada class di folder ini.
- */
-
 export interface LinkProps {
   label: string;
   icon: IconName;
   href: string;
-  /** true = buka di tab baru (link ke luar situs) */
   external: boolean;
-  /** diisi kalau tombol membuka daftar outlet (id dari data/outlets.json) */
   listId?: string;
 }
 

@@ -1,29 +1,18 @@
 import type { JsonReader } from "../content/JsonReader";
 
-/** Pengaturan animasi pohon dari data/scene.json. */
 export interface SceneSettings {
-  /** warna daun yang jatuh (dipilih acak) */
   leafColors: string[];
-  /** ukuran daun relatif terhadap lebar gambar, mis. [0.024, 0.036] */
   leafSize: [number, number];
-  /** batas daun di layar dari angin */
   maxLeaves: number;
-  /** daun yang sudah melayang saat halaman dibuka */
   startLeaves: [number, number];
-  /** jarak antar daun yang jatuh di sela hembusan (detik) */
   idleLeafEverySeconds: [number, number];
   gust: {
-    /** jarak antar hembusan angin (detik) */
     everySeconds: [number, number];
-    /** daun yang lepas tiap hembusan */
     leaves: [number, number];
-    /** garis angin tiap hembusan */
     windLines: [number, number];
   };
   tap: {
-    /** daun yang jatuh tiap 1x pohon disentuh */
     leaves: [number, number];
-    /** batas total daun di layar saat pohon disentuh berkali-kali */
     maxLeaves: number;
   };
 }

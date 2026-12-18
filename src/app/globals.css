@@ -1,24 +1,18 @@
 @import "tailwindcss";
 
-/*
- * Tema Chasui untuk Tailwind.
- * Warna  → bg-page, bg-card, text-brand, text-ink, text-ink-soft, ...
- * Font   → font-serif (Fraunces), font-sans (Nunito Sans)
- * Lainnya→ rounded-btn, shadow-btn, animate-reveal, animate-band, ...
- */
 @theme {
-  --color-page: #ffeed0; /* latar halaman */
-  --color-card: #fefefc; /* tombol */
-  --color-brand: #b14419; /* oranye bata dari logo */
-  --color-ink: #7a2e12; /* teks utama (cokelat tua) */
+  --color-page: #ffeed0;
+  --color-card: #fefefc;
+  --color-brand: #b14419;
+  --color-ink: #7a2e12;
   --color-ink-soft: #8f4a2a;
   --color-line: rgb(177 68 25 / 0.32);
   --color-leaf: #ebc48f;
-  --color-band: #b2441a; /* pita footer */
-  --color-open: #3f9a5a; /* titik "sedang buka" */
+  --color-band: #b2441a;
+  --color-open: #3f9a5a;
   --color-hero: #fcf2e9;
 
-  --radius-btn: 14px; /* sudut tombol: 0 = siku, 14px = membulat, 999px = pil */
+  --radius-btn: 14px;
 
   --shadow-btn: 0 1px 2px rgb(122 46 18 / 0.06), 0 8px 18px -10px rgb(122 46 18 / 0.28);
   --shadow-btn-hover: 0 1px 2px rgb(122 46 18 / 0.06), 0 14px 24px -12px rgb(122 46 18 / 0.35);
@@ -30,11 +24,10 @@
   --animate-view-in: view-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-ripple: ripple 0.6s ease-out forwards;
   --animate-pulse-open: pulse-open 2s ease-out infinite;
-  --animate-band: band-scroll 3s linear infinite; /* ubah 3s untuk atur kecepatan pita */
+  --animate-band: band-scroll 3s linear infinite;
   --animate-tree-sway: tree-sway 7s ease-in-out infinite;
   --animate-fade-in: fade-in 0.25s ease;
 
-  /* muncul berurutan saat halaman dibuka */
   @keyframes reveal {
     from {
       opacity: 0;
@@ -46,7 +39,6 @@
     }
   }
 
-  /* daftar outlet masuk dari kanan */
   @keyframes view-in {
     from {
       opacity: 0;
@@ -80,14 +72,12 @@
     }
   }
 
-  /* pita footer: geser tepat 1 tile (61px) = sambungan mulus */
   @keyframes band-scroll {
     to {
       transform: translateX(-61px);
     }
   }
 
-  /* goyangan pelan pohon; hembusan angin ditambah dari TreeScene */
   @keyframes tree-sway {
     0%,
     100% {
@@ -114,7 +104,6 @@
   }
 }
 
-/* font dari next/font (lihat app/layout.tsx) */
 @theme inline {
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-nunito-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

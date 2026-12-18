@@ -7,14 +7,6 @@ import type { SceneSettings } from "@/lib/scene/SceneSettings";
 import { TreeScene } from "@/lib/scene/TreeScene";
 import { cn } from "@/lib/ui/cn";
 
-/*
- * Gambar hero = 2 lapisan:
- *   hero-base.webp → gambar Open Daily tanpa pohon (720x1280)
- *   hero-tree.webp → pohon (dari foto/pohon.webp) yang bergoyang
- * Posisi & titik putar pohon diukur dari foto/pohon.webp (941x1672):
- * lebarnya sedikit melewati tepi kanan supaya batang tidak terlihat
- * terpotong saat bergoyang; titik putar = pangkal batang di tepi kanan.
- */
 const TREE_ORIGIN = "origin-[94.38%_47.86%]";
 
 interface HeroSceneProps {
@@ -42,7 +34,7 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
       leavesRef.current,
     ];
     if (!scene || !tree || !shaker || !treeImage || !wind || !leaves) return;
-    if (!TreeScene.isSupported()) return; // "kurangi gerakan" aktif: pohon diam
+    if (!TreeScene.isSupported()) return;
 
     const treeScene = new TreeScene({ scene, tree, shaker, treeImage, wind, leaves }, settings);
     treeScene.start();
@@ -55,14 +47,12 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
     };
   }, [settings]);
 
-  // sentuh / klik = titik sentuh; Enter / Spasi (detail 0) = acak
   const onTreeClick = (event: MouseEvent<HTMLButtonElement>) => {
     engine.current?.tap(event.detail > 0 ? { clientX: event.clientX, clientY: event.clientY } : null);
   };
 
   return (
     <header className="relative aspect-[720/640] flex-none overflow-hidden bg-hero">
-      {/* adegan = gambar 720x1280 utuh, rata bawah: yang terlihat hanya separuh bawahnya */}
       <div ref={sceneRef} className="absolute inset-x-0 bottom-0 aspect-[720/1280]">
         <Image
           src="/assets/hero-base.webp"
@@ -90,7 +80,6 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
             TREE_ORIGIN,
           )}
         >
-          {/* lapisan getaran saat pohon disentuh */}
           <span ref={shakerRef} className={cn("block", TREE_ORIGIN)}>
             <Image
               ref={treeImageRef}
@@ -106,7 +95,6 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
           </span>
         </button>
 
-        {/* garis angin & daun jatuh (diisi oleh TreeScene) */}
         <svg
           ref={windRef}
           viewBox="0 0 720 1280"

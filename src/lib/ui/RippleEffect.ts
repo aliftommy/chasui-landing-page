@@ -1,4 +1,3 @@
-/** Efek riak (lingkaran membesar) di titik tombol yang ditekan. */
 export class RippleEffect {
   private static readonly CLASS_NAME = "pointer-events-none absolute rounded-full bg-brand/14 animate-ripple";
 

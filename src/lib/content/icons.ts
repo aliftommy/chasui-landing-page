@@ -1,4 +1,3 @@
-/** Nama ikon yang boleh dipakai di data/links.json & data/outlets.json. */
 export const ICON_NAMES = [
   "instagram",
   "whatsapp",

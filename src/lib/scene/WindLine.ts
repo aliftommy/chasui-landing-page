@@ -2,11 +2,6 @@ import { Rng } from "./Rng";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-/**
- * Satu garis angin bergelombang (kadang dengan ikal di ujung) yang
- * meluncur dari kanan ke kiri di langit atas gerai.
- * Satuan = viewBox gambar 720x1280.
- */
 export class WindLine {
   private readonly node: SVGPathElement;
 
@@ -28,7 +23,7 @@ export class WindLine {
   }
 
   private static randomPath(): string {
-    const y = Rng.between(655, 780); // langit di atas gerai
+    const y = Rng.between(655, 780);
     const x0 = Rng.between(700, 780);
     const seg = Rng.between(90, 150);
     const a = Rng.between(8, 18) * Rng.sign();
@@ -39,7 +34,7 @@ export class WindLine {
       ` s${-seg * 0.65} ${-a} ${-seg} 0`;
 
     if (Rng.chance(0.5)) {
-      const k = Rng.between(0.8, 1.3); // ikal ke atas
+      const k = Rng.between(0.8, 1.3);
       const c = (dx: number, dy: number) => `${(dx * k).toFixed(1)} ${(dy * k).toFixed(1)}`;
       d +=
         ` c${c(-12, 0)} ${c(-22, -6)} ${c(-22, -14)}` +

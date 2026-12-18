@@ -1,10 +1,6 @@
 import type { JsonReader } from "./JsonReader";
 import type { OpeningHoursProps } from "./types";
 
-/**
- * Jam operasional. Dipakai di server (teks) dan di browser
- * (cek sedang buka / tutup menurut zona waktu toko).
- */
 export class OpeningHours {
   private readonly openMin: number;
   private readonly closeMin: number;
@@ -35,18 +31,15 @@ export class OpeningHours {
     return h * 60 + m;
   }
 
-  /** "08.00 – 23.30 WITA" */
   get range(): string {
     const label = (hhmm: string) => hhmm.replace(":", ".");
     return `${label(this.props.open)} – ${label(this.props.close)} ${this.props.zone}`;
   }
 
-  /** "Open Daily · 08.00 – 23.30 WITA" */
   get text(): string {
     return `${this.props.label} · ${this.range}`;
   }
 
-  /** Sedang buka pada waktu tertentu? (mendukung jam tutup lewat tengah malam) */
   isOpenAt(date: Date = new Date()): boolean {
     const minutes =
       (((date.getUTCHours() * 60 + date.getUTCMinutes() + this.props.utcOffset * 60) % 1440) + 1440) % 1440;

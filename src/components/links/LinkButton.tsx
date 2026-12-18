@@ -11,7 +11,6 @@ interface LinkButtonProps {
   href: string;
   icon: IconName;
   children: ReactNode;
-  /** buka di tab baru */
   external?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   className?: string;
@@ -19,7 +18,6 @@ interface LinkButtonProps {
   ref?: Ref<HTMLAnchorElement>;
 }
 
-/** Tombol besar: teks di kiri, ikon di pojok kanan, efek riak saat ditekan. */
 export function LinkButton({ href, icon, children, external, onClick, className, style, ref }: LinkButtonProps) {
   return (
     <a

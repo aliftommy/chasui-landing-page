@@ -32,13 +32,6 @@ export interface BrandInfo {
   heroAlt: string;
 }
 
-/**
- * Semua isi situs, dibaca & dicek dari folder data/:
- *   data/site.json     → info situs, merek, jam buka, nomor WhatsApp, footer
- *   data/links.json    → ikon sosial media & tombol menu utama
- *   data/outlets.json  → daftar outlet (Store Locations, GrabFood, GoFood, ShopeeFood)
- *   data/scene.json    → pengaturan animasi pohon & daun
- */
 export class SiteContent {
   private constructor(
     readonly site: SiteInfo,
@@ -100,5 +93,4 @@ export class SiteContent {
   }
 }
 
-/** Isi situs yang sudah dicek, dipakai oleh halaman & metadata. */
 export const siteContent = SiteContent.load();

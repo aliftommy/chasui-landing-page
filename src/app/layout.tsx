@@ -43,7 +43,6 @@ export const viewport: Viewport = {
   themeColor: site.themeColor,
 };
 
-/* Tanpa JavaScript: semua daftar outlet tampil berurutan, tombol ‹ disembunyikan. */
 const NO_SCRIPT_CSS =
   "[data-view]{display:block!important}[data-view]+[data-view]{margin-top:28px}[data-view-back]{display:none!important}";
 

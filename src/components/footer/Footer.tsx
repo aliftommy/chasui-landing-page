@@ -16,11 +16,9 @@ interface FooterProps {
 const ORNAMENT =
   "pointer-events-none absolute bottom-[calc(48px+env(safe-area-inset-bottom))] -z-10 w-[26%] max-w-[120px] text-leaf opacity-80";
 
-/** Status buka, hak cipta, ornamen daun, dan pita motif yang berjalan. */
 export function Footer({ hours, copyright, style }: FooterProps) {
   return (
     <footer className="relative flex-none text-center">
-      {/* ornamen daun (dekoratif) */}
       <Icon name="leaves" className={cn(ORNAMENT, "-left-1")} />
       <Icon name="leaves" className={cn(ORNAMENT, "-right-1 -scale-x-100")} />
 
@@ -31,9 +29,6 @@ export function Footer({ hours, copyright, style }: FooterProps) {
         </p>
       </div>
 
-      {/* pita motif daun dari foto/footer.webp, berjalan dari kanan ke kiri.
-          footer-pattern-tile.webp = tepat 1 ulangan motif (61x48 px),
-          jadi geser 1 tile = sambungan mulus tanpa patah. */}
       <div aria-hidden="true" className="relative box-content h-12 overflow-hidden bg-band pb-[env(safe-area-inset-bottom)]">
         <div className="absolute top-0 left-0 h-12 w-[calc(100%+61px)] animate-band bg-[url(/assets/footer-pattern-tile.webp)] bg-size-[61px_48px] bg-repeat-x will-change-transform motion-reduce:animate-none" />
       </div>

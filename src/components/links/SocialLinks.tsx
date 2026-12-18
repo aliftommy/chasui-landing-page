@@ -4,7 +4,6 @@ import { Icon } from "@/components/ui/Icon";
 import type { LinkProps } from "@/lib/content/types";
 import { cn, REVEAL } from "@/lib/ui/cn";
 
-/** Deretan ikon sosial media (data/links.json → socials). */
 export function SocialLinks({ items, style }: { items: LinkProps[]; style?: CSSProperties }) {
   return (
     <nav aria-label="Sosial media" className={cn("mt-[18px] mb-[22px] flex justify-center gap-2.5", REVEAL)} style={style}>

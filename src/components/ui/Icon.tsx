@@ -3,14 +3,11 @@ import type { ReactNode } from "react";
 import type { IconName } from "@/lib/content/icons";
 import { cn } from "@/lib/ui/cn";
 
-/** Ikon untuk data JSON + ikon khusus tampilan. */
 export type AnyIconName = IconName | "chevron-left" | "close" | "leaves";
 
 interface IconDefinition {
-  /** stroke = ikon garis, fill = logo berbentuk ikon, wordmark = logo tulisan */
   kind: "stroke" | "fill" | "wordmark";
   viewBox: string;
-  /** ikon garis yang lebih lebar (mis. jabat tangan) */
   wide?: boolean;
   body: ReactNode;
 }
@@ -70,7 +67,6 @@ const ICONS: Record<AnyIconName, IconDefinition> = {
       </>
     ),
   },
-  // Logo Grab (Simple Icons, CC0)
   grab: {
     kind: "wordmark",
     viewBox: "0 7.1 24 9.8",
@@ -81,7 +77,6 @@ const ICONS: Record<AnyIconName, IconDefinition> = {
       />
     ),
   },
-  // Logo GoFood (Wikimedia Commons, public domain)
   gofood: {
     kind: "fill",
     viewBox: "0 0 13.658 13.714",
@@ -95,7 +90,6 @@ const ICONS: Record<AnyIconName, IconDefinition> = {
       </>
     ),
   },
-  // Logo Shopee (Simple Icons, CC0)
   shopee: {
     kind: "fill",
     viewBox: "0 0 24 24",
@@ -139,7 +133,6 @@ const ICONS: Record<AnyIconName, IconDefinition> = {
     viewBox: "0 0 24 24",
     body: <path d="M6 6l12 12M18 6L6 18" />,
   },
-  // ornamen daun di footer
   leaves: {
     kind: "fill",
     viewBox: "0 0 140 240",
@@ -169,7 +162,6 @@ const ICONS: Record<AnyIconName, IconDefinition> = {
 interface IconProps {
   name: AnyIconName;
   className?: string;
-  /** ketebalan garis untuk ikon garis (default 1.6) */
   strokeWidth?: number;
 }
 
@@ -186,7 +178,6 @@ export function Icon({ name, className, strokeWidth = 1.6 }: IconProps) {
   );
 }
 
-/** Ikon di pojok kanan tombol menu, ukurannya menyesuaikan jenis ikon. */
 export function ButtonIcon({ name }: { name: IconName }) {
   const icon = ICONS[name];
   const size =
