@@ -1,0 +1,27 @@
+{
+  "socials": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/chasui.id/" },
+    { "label": "WhatsApp", "icon": "whatsapp", "whatsapp": "admin" },
+    { "label": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/share/1AomTUGj15/" },
+    { "label": "TikTok", "icon": "tiktok", "url": "https://www.tiktok.com/@chasui.indonesia" },
+    { "label": "Threads", "icon": "threads", "url": "https://www.threads.com/@chasui.id" }
+  ],
+  "menu": [
+    {
+      "label": "Fast Order & Big Order",
+      "icon": "whatsapp",
+      "whatsapp": "admin",
+      "message": "Halo MinSui, saya mau pesan (Fast Order / Big Order)."
+    },
+    {
+      "label": "Partnership",
+      "icon": "handshake",
+      "whatsapp": "partnership",
+      "message": "Halo MinSui, saya tertarik dengan program Partnership."
+    },
+    { "label": "GrabFood", "icon": "grab", "list": "grabfood" },
+    { "label": "GoFood", "icon": "gofood", "list": "gofood" },
+    { "label": "ShopeeFood", "icon": "shopee", "list": "shopeefood" },
+    { "label": "Store Locations", "icon": "store", "list": "maps" }
+  ]
+}

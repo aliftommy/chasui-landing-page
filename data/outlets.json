@@ -1,0 +1,68 @@
+{
+  "lists": [
+    { "id": "maps", "title": "Store Locations", "hash": "lokasi", "icon": "pin" },
+    { "id": "grabfood", "title": "GrabFood", "hash": "grabfood", "icon": "grab" },
+    { "id": "gofood", "title": "GoFood", "hash": "gofood", "icon": "gofood" },
+    { "id": "shopeefood", "title": "ShopeeFood", "hash": "shopeefood", "icon": "shopee" }
+  ],
+  "outlets": [
+    {
+      "name": "Dg Tata",
+      "maps": "https://maps.app.goo.gl/QfZwnhtwASc6s4Fh7",
+      "grabfood": "https://app.grab.com/s/cP4bWBph",
+      "gofood": "https://gofood.link/a/TLsDHbU",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/23356383?deep_and_deferred=1"
+    },
+    {
+      "name": "Tamalate",
+      "maps": "https://maps.app.goo.gl/Zed75F3jCdBm2men6",
+      "grabfood": "https://app.grab.com/s/XNcyNcld",
+      "gofood": "https://gofood.link/a/V7wZ44S",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/23844359?deep_and_deferred=1"
+    },
+    {
+      "name": "Opu Daeng Risadju",
+      "maps": "https://maps.app.goo.gl/oxQL4kfMrDxFpcmL8",
+      "grabfood": "https://app.grab.com/s/ndHjU7cY",
+      "gofood": "https://gofood.link/a/UpgiYCh",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/23506959?deep_and_deferred=1",
+      "note": "Di GoFood bernama \"Opu Dg Risadju\""
+    },
+    {
+      "name": "Agus Salim",
+      "maps": "https://maps.app.goo.gl/QjRjR3H8zmtJP6Sg6",
+      "grabfood": "https://app.grab.com/s/Uez48EzR",
+      "gofood": "https://gofood.link/a/Vj3m6GQ",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/24357638?deep_and_deferred=1"
+    },
+    {
+      "name": "Pajjaiang",
+      "maps": "https://maps.app.goo.gl/ZxPSs1o5w7pE9po16",
+      "grabfood": "https://app.grab.com/s/PmwoUlb6",
+      "gofood": "https://gofood.link/a/UpgiYFf",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/23506956?deep_and_deferred=1"
+    },
+    {
+      "name": "Urip Sumoharjo",
+      "maps": "https://maps.app.goo.gl/GGaWWrjU9SBz5Y648",
+      "grabfood": "https://app.grab.com/s/7fofLz2S",
+      "gofood": "https://gofood.link/a/Vis9Gd9",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/24282110?deep_and_deferred=1"
+    },
+    {
+      "name": "Goa Ria",
+      "maps": "https://maps.app.goo.gl/T3vZ7Wt1WzQMRKWf6",
+      "grabfood": "https://app.grab.com/s/b9YOnYGQ",
+      "gofood": "https://gofood.link/a/V7xwVVb",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/24159520?deep_and_deferred=1",
+      "note": "Di Grab bernama \"Goaria Sudiang\", di GoFood \"Goa Ria Sudiang\""
+    },
+    {
+      "name": "Bone",
+      "maps": "https://maps.app.goo.gl/AfzbVfasbUAQtT2VA",
+      "grabfood": "https://app.grab.com/s/ePk3516R",
+      "shopeefood": "https://shopee.co.id/universal-link/now-food/shop/24364057?deep_and_deferred=1",
+      "note": "Belum ada di GoFood"
+    }
+  ]
+}

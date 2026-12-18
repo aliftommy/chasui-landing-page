@@ -1,0 +1,36 @@
+{
+  "site": {
+    "url": "https://chasui.info",
+    "title": "Chasui Indonesia — Premium Milk Tea for Everyone",
+    "description": "Chasui Indonesia — Premium Milk Tea for Everyone. Pesan via GrabFood, GoFood, ShopeeFood, hubungi admin, atau temukan store terdekat.",
+    "shareTitle": "Chasui Indonesia",
+    "shareDescription": "Premium Milk Tea for Everyone",
+    "shareImage": "/assets/og-image.png",
+    "favicon": "/assets/favicon.webp",
+    "appleIcon": "/assets/apple-touch-icon.png",
+    "themeColor": "#FFEED0"
+  },
+  "brand": {
+    "name": "Chasui Indonesia",
+    "tagline": "Premium Milk Tea for Everyone",
+    "highlights": ["Fresh Brew", "Authentic Taste"],
+    "logo": "/assets/logo-badge.webp",
+    "logoFull": "/assets/logo-full.webp",
+    "logoAlt": "Logo Chasui Tea Shop Indonesia",
+    "heroAlt": "Ilustrasi gerai Chasui Indonesia — Open Daily 08.00–23.30 WITA"
+  },
+  "hours": {
+    "label": "Open Daily",
+    "open": "08:00",
+    "close": "23:30",
+    "utcOffset": 8,
+    "zone": "WITA"
+  },
+  "whatsapp": {
+    "admin": "6285151221223",
+    "partnership": "6285177049460"
+  },
+  "footer": {
+    "copyright": "Chasui Indonesia"
+  }
+}

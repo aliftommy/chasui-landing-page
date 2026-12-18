@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * Tema Chasui untuk Tailwind.
+ * Warna  → bg-page, bg-card, text-brand, text-ink, text-ink-soft, ...
+ * Font   → font-serif (Fraunces), font-sans (Nunito Sans)
+ * Lainnya→ rounded-btn, shadow-btn, animate-reveal, animate-band, ...
+ */
+@theme {
+  --color-page: #ffeed0; /* latar halaman */
+  --color-card: #fefefc; /* tombol */
+  --color-brand: #b14419; /* oranye bata dari logo */
+  --color-ink: #7a2e12; /* teks utama (cokelat tua) */
+  --color-ink-soft: #8f4a2a;
+  --color-line: rgb(177 68 25 / 0.32);
+  --color-leaf: #ebc48f;
+  --color-band: #b2441a; /* pita footer */
+  --color-open: #3f9a5a; /* titik "sedang buka" */
+  --color-hero: #fcf2e9;
+
+  --radius-btn: 14px; /* sudut tombol: 0 = siku, 14px = membulat, 999px = pil */
+
+  --shadow-btn: 0 1px 2px rgb(122 46 18 / 0.06), 0 8px 18px -10px rgb(122 46 18 / 0.28);
+  --shadow-btn-hover: 0 1px 2px rgb(122 46 18 / 0.06), 0 14px 24px -12px rgb(122 46 18 / 0.35);
+  --shadow-badge: 0 0 0 1px rgb(177 68 25 / 0.08), 0 14px 30px -12px rgb(122 46 18 / 0.35);
+  --shadow-card-frame:
+    0 0 0 1px rgb(177 68 25 / 0.1), 0 8px 24px rgb(122 46 18 / 0.22), 0 24px 64px rgb(122 46 18 / 0.28);
+
+  --animate-reveal: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-view-in: view-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-ripple: ripple 0.6s ease-out forwards;
+  --animate-pulse-open: pulse-open 2s ease-out infinite;
+  --animate-band: band-scroll 3s linear infinite; /* ubah 3s untuk atur kecepatan pita */
+  --animate-tree-sway: tree-sway 7s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.25s ease;
+
+  /* muncul berurutan saat halaman dibuka */
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* daftar outlet masuk dari kanan */
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      scale: 0;
+    }
+    to {
+      scale: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse-open {
+    0% {
+      box-shadow: 0 0 0 0 rgb(63 154 90 / 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgb(63 154 90 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(63 154 90 / 0);
+    }
+  }
+
+  /* pita footer: geser tepat 1 tile (61px) = sambungan mulus */
+  @keyframes band-scroll {
+    to {
+      transform: translateX(-61px);
+    }
+  }
+
+  /* goyangan pelan pohon; hembusan angin ditambah dari TreeScene */
+  @keyframes tree-sway {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-0.7deg);
+    }
+    50% {
+      transform: rotate(0.2deg);
+    }
+    75% {
+      transform: rotate(-0.45deg);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* font dari next/font (lihat app/layout.tsx) */
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-nunito-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}
