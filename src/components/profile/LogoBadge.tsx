@@ -30,6 +30,15 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
 
   const close = () => dialogRef.current?.close();
 
+  const isInsideLogo = (event: MouseEvent<HTMLDialogElement>) => {
+    const image = imageRef.current;
+    if (!image || event.target !== image) return false;
+    const rect = image.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    return Math.hypot(dx, dy) <= rect.width / 2;
+  };
+
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -71,7 +80,7 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
       <dialog
         ref={dialogRef}
         aria-label="Pratinjau gambar"
-        onClick={(event) => event.target !== imageRef.current && close()}
+        onClick={(event) => !isInsideLogo(event) && close()}
         onClose={() => setOpen(false)}
         className={cn(
           "m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0",
@@ -93,7 +102,7 @@ export function LogoBadge({ src, fullSrc, alt, style }: LogoBadgeProps) {
             alt={alt}
             onLoad={() => setLoaded(true)}
             className={cn(
-              "block h-auto max-h-[84dvh] w-auto max-w-[min(92vw,720px)] cursor-default object-contain shadow-[0_20px_60px_rgb(0_0_0/0.45)]",
+              "block aspect-square h-auto max-h-[84dvh] w-auto max-w-[min(92vw,720px)] cursor-default rounded-full bg-card object-cover p-1.5 shadow-[0_20px_60px_rgb(0_0_0/0.45)]",
               "transition-[opacity,scale] duration-300 motion-reduce:transition-none",
               loaded ? "scale-100 opacity-100" : "scale-96 opacity-0",
             )}
