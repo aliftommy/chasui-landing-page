@@ -83,7 +83,7 @@ export class JsonReader {
 
   url(): string {
     const text = this.string();
-    if (!/^https?:\/\/\S+$/i.test(text)) this.fail(`"${text}" bukan link yang valid (harus diawali https://)`);
+    if (!/^https:\/\/\S+$/i.test(text)) this.fail(`"${text}" harus link aman yang diawali https://`);
     return text;
   }
 

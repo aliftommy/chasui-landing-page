@@ -24,7 +24,7 @@ export function Footer({ hours, copyright, style }: FooterProps) {
 
       <div className={cn("px-6 pt-8 pb-7", REVEAL)} style={style}>
         <OpenStatus hours={hours} />
-        <p className="mt-3 mb-0 text-[.75rem] text-ink/55">
+        <p className="mt-3 mb-0 text-[.75rem] text-ink/76">
           © <CurrentYear initial={new Date().getFullYear()} /> {copyright}
         </p>
       </div>

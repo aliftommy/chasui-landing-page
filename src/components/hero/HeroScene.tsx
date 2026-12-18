@@ -59,8 +59,9 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
           alt={alt}
           width={720}
           height={1280}
+          sizes="(min-width: 480px) 480px, 100vw"
           preload
-          unoptimized
+          fetchPriority="high"
           className="size-full"
         />
 
@@ -87,8 +88,8 @@ export function HeroScene({ alt, settings }: HeroSceneProps) {
               alt=""
               width={498}
               height={443}
-              preload
-              unoptimized
+              sizes="(min-width: 480px) 254px, 53vw"
+              loading="eager"
               draggable={false}
               className={cn("h-auto w-full", TREE_ORIGIN)}
             />

@@ -63,6 +63,7 @@ Setiap item berisi `label`, `icon`, dan **tepat satu** tujuan:
 
 - `socials` = ikon kecil di bawah tagline; `menu` = tombol besar. Urutan di file = urutan di halaman.
 - `message` (opsional) = pesan pembuka yang otomatis terisi di WhatsApp.
+- Semua link (di sini dan di `data/outlets.json`) wajib diawali `https://`; link `http://` ditolak saat build.
 - Ikon yang tersedia: `instagram`, `whatsapp`, `facebook`, `tiktok`, `threads`, `handshake`,
   `grab`, `gofood`, `shopee`, `pin`, `store`.
 
@@ -117,6 +118,23 @@ Rentang ditulis `[dari, sampai]`, nilainya dipilih acak di antara keduanya.
 - `foto/` = foto sumber/desain, tidak dipakai langsung oleh situs.
 - Gambar hero terdiri dari 2 lapisan: `hero-base.webp` (gerai tanpa pohon) dan
   `hero-tree.webp` (pohon). Posisi pohon diatur di `src/components/hero/HeroScene.tsx`.
+
+---
+
+## Keamanan
+
+Diatur di `next.config.ts`:
+
+- **HTTPS wajib**: Vercel mengalihkan `http://` ke `https://`, dan header HSTS membuat browser
+  selalu memakai HTTPS untuk situs ini (termasuk subdomain).
+- **Content-Security-Policy** (hanya di build produksi): script, gambar, font & koneksi hanya dari situs
+  sendiri; tidak bisa dipasang di iframe situs lain; plugin & pengiriman form ke luar diblokir.
+- Header lain: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`
+  (kamera, mikrofon, lokasi, pembayaran, USB dimatikan), `Cross-Origin-Opener-Policy`.
+- Header `X-Powered-By` dimatikan; source map tidak dipublikasikan.
+
+Kalau nanti menambah layanan luar (mis. Google Analytics, Meta Pixel, embed video), domain layanan
+itu perlu ditambahkan ke `contentSecurityPolicy` di `next.config.ts`, kalau tidak akan diblokir.
 
 ---
 
