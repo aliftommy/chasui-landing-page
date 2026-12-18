@@ -11,6 +11,11 @@ npm run dev      # buka http://localhost:3000 (berubah otomatis saat file disimp
 npm run build    # cek sebelum push: memeriksa data & kode
 ```
 
+**Mencoba di HP saat `npm run dev`:** sambungkan HP ke Wi-Fi yang sama, lalu buka alamat
+**Network** yang muncul di terminal (mis. `http://192.168.110.135:3000`). Alamat jaringan lokal
+`192.168.*.*` dan `10.*.*.*` sudah diizinkan di `next.config.ts` (`allowedDevOrigins`). Kalau
+jaringanmu memakai alamat lain dan pohon/menu tidak berfungsi, tambahkan alamatnya di sana.
+
 Deploy: push ke branch `main` → Vercel otomatis build & menayangkan.
 
 ---
