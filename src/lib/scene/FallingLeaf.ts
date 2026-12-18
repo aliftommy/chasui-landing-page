@@ -69,7 +69,8 @@ export class FallingLeaf {
     return svg;
   }
 
-  play(): Animation {
+  /** progress 0–1: mulai di tengah perjalanan (mis. 0.4 = sudah 40% jalan). */
+  play(progress = 0): Animation {
     const { width: W, height: H } = this;
     const { force, size, from } = this.options;
 
@@ -114,6 +115,7 @@ export class FallingLeaf {
     this.layer.appendChild(this.node);
     const duration = from ? Rng.between(4500, 7000) : Rng.between(5500, 8500);
     const animation = this.node.animate(frames, { duration, fill: "both" });
+    if (progress > 0) animation.currentTime = duration * Math.min(progress, 0.95);
     animation.onfinish = () => this.node.remove();
     return animation;
   }

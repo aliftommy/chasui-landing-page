@@ -21,8 +21,9 @@ export interface SceneElements {
 
 /**
  * Mengatur semua gerakan di gambar hero:
+ * - saat halaman dibuka, beberapa daun sudah melayang
  * - hembusan angin berkala: pohon terdorong, garis angin, beberapa daun lepas
- * - di sela hembusan sesekali satu daun jatuh
+ * - di sela hembusan, daun terus jatuh satu per satu dengan jarak tetap
  * - pohon disentuh: bergetar & daun berjatuhan dari titik sentuh
  * Berhenti sendiri saat hero tidak terlihat atau tab disembunyikan.
  */
@@ -30,7 +31,6 @@ export class TreeScene {
   private readonly timers = new Set<number>();
   private observer: IntersectionObserver | null = null;
   private inView = true;
-  private nextGustAt = 0;
   private destroyed = false;
 
   constructor(
@@ -48,8 +48,15 @@ export class TreeScene {
   }
 
   start(): void {
-    this.nextGustAt = performance.now() + 1500;
-    this.later(() => this.tick(), 600);
+    // begitu halaman dibuka, beberapa daun sudah melayang di berbagai ketinggian
+    // (dibuat bergiliran tiap ±1/10 detik supaya tidak membebani satu momen)
+    const opening = Rng.int(this.settings.startLeaves);
+    for (let i = 0; i < opening; i++) {
+      this.later(() => this.dropLeaf(Rng.between(0.6, 1), null, Rng.between(0.05, 0.55)), i * 110);
+    }
+    // hembusan pertama segera datang, lalu daun terus berjatuhan
+    this.later(() => this.gustLoop(), 700);
+    this.later(() => this.idleLoop(), Rng.inRange(this.settings.idleLeafEverySeconds) * 1000);
 
     if ("IntersectionObserver" in window) {
       this.observer = new IntersectionObserver(([entry]) => {
@@ -93,18 +100,16 @@ export class TreeScene {
     return this.inView && !document.hidden && !this.destroyed;
   }
 
-  /** Jadwal: hembusan tiap beberapa detik, di sela-selanya sesekali 1 daun. */
-  private tick(): void {
-    if (this.running) {
-      const now = performance.now();
-      if (now >= this.nextGustAt) {
-        this.gust();
-        this.nextGustAt = now + Rng.inRange(this.settings.gust.everySeconds) * 1000;
-      } else if (Rng.chance(this.settings.idleLeafChance)) {
-        this.dropLeaf(Rng.between(0.6, 0.85));
-      }
-    }
-    this.later(() => this.tick(), Rng.between(1400, 2600));
+  /** Hembusan angin tiap beberapa detik (data/scene.json → gust.everySeconds). */
+  private gustLoop(): void {
+    if (this.running) this.gust();
+    this.later(() => this.gustLoop(), Rng.inRange(this.settings.gust.everySeconds) * 1000);
+  }
+
+  /** Di sela hembusan, 1 daun jatuh dengan jarak tetap (idleLeafEverySeconds). */
+  private idleLoop(): void {
+    if (this.running) this.dropLeaf(Rng.between(0.6, 0.85));
+    this.later(() => this.idleLoop(), Rng.inRange(this.settings.idleLeafEverySeconds) * 1000);
   }
 
   /** Hembusan angin: pohon terdorong lalu memantul, garis angin, daun lepas. */
@@ -142,7 +147,8 @@ export class TreeScene {
     );
   }
 
-  private dropLeaf(force: number, from: Point | null = null): void {
+  /** progress > 0 = daun dimulai di tengah perjalanannya (sudah melayang). */
+  private dropLeaf(force: number, from: Point | null = null, progress = 0): void {
     const limit = from ? this.settings.tap.maxLeaves : this.settings.maxLeaves;
     if (this.el.leaves.childElementCount >= limit) return;
     const { clientWidth: width, clientHeight: height } = this.el.scene;
@@ -153,7 +159,7 @@ export class TreeScene {
       from,
       size: width * Rng.inRange(this.settings.leafSize),
       color: Rng.pick(this.settings.leafColors),
-    }).play();
+    }).play(progress);
   }
 
   private later(fn: () => void, ms: number): void {

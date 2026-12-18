@@ -2,7 +2,8 @@
   "leafColors": ["#9C7B33", "#B09050", "#8C6B2C", "#C4A468"],
   "leafSize": [0.024, 0.036],
   "maxLeaves": 18,
-  "idleLeafChance": 0.62,
+  "startLeaves": [3, 4],
+  "idleLeafEverySeconds": [0.9, 1.8],
   "gust": {
     "everySeconds": [6.5, 10],
     "leaves": [4, 6],

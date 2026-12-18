@@ -102,7 +102,8 @@ Setiap item berisi `label`, `icon`, dan **tepat satu** tujuan:
 | `leafColors` | warna daun yang jatuh |
 | `leafSize` | ukuran daun, relatif terhadap lebar gambar (`[0.024, 0.036]` ≈ 9–14 px di HP) |
 | `maxLeaves` | batas daun di layar dari angin |
-| `idleLeafChance` | peluang 1 daun jatuh di sela hembusan (0–1, dicek tiap ±2 detik) |
+| `startLeaves` | jumlah daun yang sudah melayang begitu halaman dibuka |
+| `idleLeafEverySeconds` | jarak antar daun yang jatuh di sela hembusan, dalam detik (makin kecil = makin rapat) |
 | `gust.everySeconds` | jarak antar hembusan angin, dalam detik |
 | `gust.leaves`, `gust.windLines` | jumlah daun & garis angin tiap hembusan |
 | `tap.leaves` | jumlah daun yang jatuh tiap 1x pohon disentuh |

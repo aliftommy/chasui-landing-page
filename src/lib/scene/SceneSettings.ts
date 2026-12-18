@@ -8,8 +8,10 @@ export interface SceneSettings {
   leafSize: [number, number];
   /** batas daun di layar dari angin */
   maxLeaves: number;
-  /** peluang 1 daun jatuh di sela hembusan (0–1), dicek tiap ±2 detik */
-  idleLeafChance: number;
+  /** daun yang sudah melayang saat halaman dibuka */
+  startLeaves: [number, number];
+  /** jarak antar daun yang jatuh di sela hembusan (detik) */
+  idleLeafEverySeconds: [number, number];
   gust: {
     /** jarak antar hembusan angin (detik) */
     everySeconds: [number, number];
@@ -38,7 +40,8 @@ export function readSceneSettings(reader: JsonReader): SceneSettings {
     leafColors,
     leafSize: reader.field("leafSize").range(0.005, 0.2),
     maxLeaves: reader.field("maxLeaves").numberBetween(0, 200),
-    idleLeafChance: reader.field("idleLeafChance").numberBetween(0, 1),
+    startLeaves: reader.field("startLeaves").range(0, 30),
+    idleLeafEverySeconds: reader.field("idleLeafEverySeconds").range(0.2, 60),
     gust: {
       everySeconds: gust.field("everySeconds").range(1, 600),
       leaves: gust.field("leaves").range(0, 50),
