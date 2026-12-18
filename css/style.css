@@ -425,8 +425,8 @@ img { display: block; max-width: 100%; }
 
 .footer__info { padding: 32px 24px 28px; }
 
-/* pita motif daun dari foto/footer.png, berjalan dari kanan ke kiri.
-   footer-pattern-tile.jpg = tepat 1 ulangan motif (183x144 = 3x dari 61x48),
+/* pita motif daun dari foto/footer.webp, berjalan dari kanan ke kiri.
+   footer-pattern-tile.webp = tepat 1 ulangan motif (183x144 = 3x dari 61x48),
    jadi geser 1 tile = sambungan mulus tanpa patah. */
 .footer__band {
   --tile-w: 61px;           /* lebar 1 tile pada tinggi 48px */
@@ -445,7 +445,7 @@ img { display: block; max-width: 100%; }
   left: 0;
   width: calc(100% + var(--tile-w));
   height: var(--band-h);
-  background: url("../assets/footer-pattern-tile.jpg") 0 0 / var(--tile-w) var(--band-h) repeat-x;
+  background: url("../assets/footer-pattern-tile.webp") 0 0 / var(--tile-w) var(--band-h) repeat-x;
   animation: band-scroll 3s linear infinite;   /* ubah 3s untuk atur kecepatan */
   will-change: transform;
 }
